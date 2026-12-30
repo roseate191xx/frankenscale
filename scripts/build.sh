@@ -23,7 +23,7 @@ find app engine -name .git -prune -exec rm -rf {} +
 # The exact source goes out with the packages, before anything is built in it.
 src="frankenscale-$version-source"
 mkdir "$src" packages; cp -a app engine "$src/"
-mkdir "$src/build"; (cd "$here" && cp -a README.md MODELS.md KNOWN-ISSUES.md LICENSE build.json models.sha256 package-lock.json scripts branding tests .github "$work/$src/build/")
+mkdir "$src/build"; (cd "$here" && cp -a README.md MODELS.md KNOWN-ISSUES.md LICENSE build.json models.sha256 package-lock.json licenses scripts branding tests .github "$work/$src/build/")
 rm -rf "$src/build/tests/node_modules"
 tar --sort=name --owner=0 --group=0 --numeric-owner -cJf "packages/$src.tar.xz" "$src"; rm -rf "$src"
 

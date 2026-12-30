@@ -75,8 +75,10 @@ jobs:
           xvfb-run -a -s '-screen 0 1400x1000x24' tests/run.sh /opt/FrankenScale "$RUNNER_TEMP/out"
       - name: Install and use the rpm on Fedora
         if: matrix.kind == 'rpm'
-        # Privileged, so the app can set up its own sandbox inside the container.
+        # The app sets up its own sandbox. For that the container is privileged, and
+        # a limit that Ubuntu has and Fedora does not is lifted on this test machine.
         run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           docker run --rm --privileged --shm-size=1g -v "$PWD:/w:ro" -v "$RUNNER_TEMP:/t" fedora:latest bash -euc '
             dnf -yq install /w/packages/*.rpm xorg-x11-server-Xvfb xauth nodejs npm util-linux file which mesa-vulkan-drivers >/dev/null
             cat /etc/fedora-release
