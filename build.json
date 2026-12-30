@@ -1,0 +1,10 @@
+{
+  "name": "FrankenScale",
+  "id": "frankenscale",
+  "repo": "roseate191xx/frankenscale",
+  "version": "2.15.0",
+  "upscayl": { "repo": "upscayl/upscayl", "tag": "v2.15.0", "commit": "4f39acfc6f88260d105920a64deff8431d5e1544" },
+  "engine": { "repo": "upscayl/upscayl-ncnn", "pull": 13, "commit": "2c66c634cdb940358c409184528760559b3f0204" },
+  "electron": "45.8.3",
+  "electron-builder": "26.18.0"
+}
