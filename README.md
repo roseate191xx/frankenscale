@@ -24,14 +24,14 @@ There are no automatic updates.
 - **Four of the seven AI models.** The other three do not allow commercial use, so they are left out. You can add them yourself. See [MODELS.md](MODELS.md).
 - **High Fidelity works.** Upscayl 2.15.0 ships that model under a name its own app does not look for.
 - **Two more fixes.** Messages from the graphics driver are no longer mistaken for a failure, and enlarging a folder no longer does nothing when the double option was left on.
-- **Nothing is sent anywhere.** Usage reports, the news pop-up, the update check, the cloud sign-up form and the welcome video are removed.
+- **Nothing is sent anywhere.** Usage reports, the news pop-up, the update check, the cloud sign-up form and the welcome video are removed, and so is the download of a spelling dictionary.
 - **Its own name, logo and sample pictures**, so nobody mistakes it for the official app.
 
 `MODIFICATIONS.txt`, in every release, lists every changed file.
 
 ## What has been tested
 
-Before a release, GitHub's ARM machines install the deb on Ubuntu and the rpm on Fedora. There a script enlarges a picture and a folder of pictures through the app's own buttons, and runs each model once, using a software graphics driver. If any of it fails, nothing is published.
+Before a release, GitHub's ARM machines install the deb on Ubuntu and the rpm on Fedora. There a script enlarges a picture and a folder of pictures through the app's own buttons, and runs each model once, using a software graphics driver. The app's own connection record has to be empty. If any of it fails, nothing is published.
 
 The only real computer it has been tried on is one M4 Mac mini with Aurora Fedora Remix 45, which uses 16K memory pages. The release notes say what was tried there. Much of the testing is done by an AI, Claude. See also [KNOWN-ISSUES.md](KNOWN-ISSUES.md).
 

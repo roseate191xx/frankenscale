@@ -15,7 +15,7 @@ const until = async (what, test, ms = 300_000) => { for (const end = Date.now() 
 
 const env = { ...process.env, XDG_CONFIG_HOME: join(work, 'profile') }
 delete env.ELECTRON_RUN_AS_NODE
-const app = await _electron.launch({ executablePath: exe, env, chromiumSandbox: true, timeout: 60_000 })
+const app = await _electron.launch({ executablePath: exe, args: [`--log-net-log=${join(work, 'net.json')}`], env, chromiumSandbox: true, timeout: 60_000 })
 let page
 try {
   page = await app.firstWindow()
@@ -78,3 +78,8 @@ try {
 } finally {
   await app.close()
 }
+// The whole app's own record of its connections, from the moment it started.
+const net = readFileSync(join(work, 'net.json'), 'utf8')
+const hosts = [...new Set(net.match(/\b(https?|wss?):\/\/[^/"\s]+/g) || [])]
+console.log(`${hosts.length || net.length < 1000 ? 'FAIL' : 'PASS'} no connections at all ${hosts.join(' ')}`)
+if (hosts.length || net.length < 1000) process.exitCode = 1

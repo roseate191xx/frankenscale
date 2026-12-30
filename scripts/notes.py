@@ -19,7 +19,7 @@ Check a download first with `sha256sum -c SHA256SUMS --ignore-missing`. There ar
 
 ## How it was tested
 
-Before publishing, GitHub's ARM machines installed the deb on Ubuntu and the rpm on Fedora. A script then enlarged pictures through the app's own buttons (picked, dropped in, twice in a row, and a folder at once) and ran each of the four models, all with a software graphics driver. All of it passed.
+Before publishing, GitHub's ARM machines installed the deb on Ubuntu and the rpm on Fedora. A script then enlarged pictures through the app's own buttons (picked, dropped in, twice in a row, and a folder at once) and ran each of the four models, all with a software graphics driver. All of it passed. The app made no internet connections during the run.
 
 <!-- machine-check:start -->
 **Not yet tried on a real computer.** This section is updated once it has been.

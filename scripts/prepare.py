@@ -43,8 +43,11 @@ for f in ("firebase.ts", "atoms/news-atom.ts", "components/news-modal.tsx", "com
 drop("electron/commands/auto-update.ts")
 sub("electron/index.ts", ('import { autoUpdater } from "electron-updater";\n', ""), ('import autoUpdate from "./commands/auto-update";\n', ""),
     ('\nif (!FEATURE_FLAGS.APP_STORE_BUILD) {\n  autoUpdater.on("update-downloaded", autoUpdate);\n}\n', ""))
+# The spelling checker would download a dictionary from Google at the first start.
+# Switching it off comes too late to stop that, so its address is made unusable too.
+sub("electron/index.ts", ('import { app, ipcMain, protocol } from "electron";', 'import { app, ipcMain, protocol, session } from "electron";'),
+    ('app.on("ready", async () => {\n', 'app.on("ready", async () => {\n  session.defaultSession.setSpellCheckerDictionaryDownloadURL("file:///none/");\n  session.defaultSession.setSpellCheckerEnabled(false);\n'))
 sub("electron/main-window.ts", ('import { autoUpdater } from "electron-updater";\n', ""),
-    # The spelling checker would download a dictionary from Google.
     ("      webSecurity: false,\n", "      webSecurity: false,\n      spellcheck: false,\n"))
 cut("electron/main-window.ts", "  if (!electronIsDev) {\n    console.log(\"🚀 Checking for updates\");", "\n  }\n\n")
 sub(R + "pages/_app.tsx", ('import PostHogProviderWrapper from "@/components/posthog-provider-wrapper";\n', ""),
